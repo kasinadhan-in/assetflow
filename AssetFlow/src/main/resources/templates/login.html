@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AssetFlow</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F3F6F3;
+            font-family: Arial, sans-serif;
+        }
+		
+		.login-card a {
+		    color: #167C78;
+		    text-decoration: none;
+		    font-weight: 600;
+		}
+
+		.login-card a:hover {
+		    color: #126762;
+		    text-decoration: underline;
+		}
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 38px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 8px 30px rgba(24, 51, 49, 0.10);
+        }
+
+        .brand {
+            color: #167C78;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #778581;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .btn-login {
+            background: #167C78;
+            color: white;
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 7px;
+        }
+
+        .btn-login:hover {
+            background: #126762;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <h2 class="brand">AssetFlow</h2>
+    <p class="subtitle">IT Asset Management System</p>
+
+    <div th:if="${param.error}" class="alert alert-danger">
+        Invalid username or password.
+    </div>
+
+    <div th:if="${param.logout}" class="alert alert-success">
+        You have been logged out successfully.
+    </div>
+
+    <form th:action="@{/login}" method="post">
+
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text"
+                   name="username"
+                   class="form-control"
+                   placeholder="Enter username"
+                   required autofocus>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Password</label>
+            <input type="password"
+                   name="password"
+                   class="form-control"
+                   placeholder="Enter password"
+                   required>
+        </div>
+
+        <button type="submit" class="btn btn-login">
+            Login
+        </button>
+
+    </form>
+	<p class="text-center mt-3 mb-0">
+	    Don't have an account?
+	    <a th:href="@{/register}">Create Employee Account</a>
+	</p>
+	
+	
+
+</div>
+
+</body>
+</html>

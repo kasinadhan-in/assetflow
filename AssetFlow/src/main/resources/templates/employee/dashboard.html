@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard | AssetFlow</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F3F6F3;
+            color: #243331;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 245px;
+            background: #183331;
+            color: white;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #A8DCCB;
+            padding: 0 12px;
+            margin-bottom: 45px;
+        }
+
+        .nav-title {
+            color: #A8BDB6;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin-bottom: 14px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 13px 14px;
+            margin-bottom: 8px;
+            color: #D4E2DC;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #28514B;
+            color: #A8DCCB;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #54736B;
+            border-radius: 8px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background: #28514B;
+        }
+
+        /* Main content */
+        .main-content {
+            flex: 1;
+            padding: 35px 40px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            gap: 15px;
+        }
+
+        .page-label {
+            color: #778581;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .topbar h1 {
+            font-size: 26px;
+            color: #183331;
+        }
+
+        .role-badge {
+            background: #DDF1E8;
+            color: #167C78;
+            padding: 9px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .welcome-card {
+            background: #183331;
+            color: white;
+            border-radius: 14px;
+            padding: 28px 30px;
+            margin-bottom: 28px;
+        }
+
+        .welcome-card h2 {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-card p {
+            color: #C4D9D0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Summary cards */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid #E1E9E5;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .summary-card p {
+            color: #778581;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .summary-card h2 {
+            color: #183331;
+            font-size: 27px;
+        }
+
+        .section-card {
+            background: white;
+            border: 1px solid #E1E9E5;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            scroll-margin-top: 20px;
+        }
+
+        .section-heading {
+            font-size: 18px;
+            color: #183331;
+            margin-bottom: 22px;
+        }
+
+        /* Profile */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .profile-item p {
+            color: #778581;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .profile-item strong {
+            font-size: 14px;
+            color: #243331;
+            overflow-wrap: anywhere;
+        }
+
+        /* Asset table */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px 12px;
+            background: #F3F6F3;
+            color: #64736E;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #E8EEEA;
+            font-size: 13px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .status-assigned {
+            background: #DDF1E8;
+            color: #167C78;
+        }
+
+        .status-returned {
+            background: #EEF0F0;
+            color: #64736E;
+        }
+
+        .empty-message {
+            color: #778581;
+            font-size: 14px;
+            padding: 15px 0;
+        }
+
+        .footer {
+            text-align: center;
+            color: #8A9691;
+            font-size: 12px;
+            padding: 15px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 18px;
+            }
+
+            .main-content {
+                padding: 25px 18px;
+            }
+
+            .topbar h1 {
+                font-size: 21px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">AssetFlow</div>
+
+        <p class="nav-title">WORKSPACE</p>
+
+        <a href="#dashboard" class="nav-link active">Dashboard</a>
+        <a href="#profile" class="nav-link">My Profile</a>
+        <a href="#assets" class="nav-link">My Assets</a>
+
+        <div class="sidebar-bottom">
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content" id="dashboard">
+
+        <div class="topbar">
+            <div>
+                <p class="page-label">EMPLOYEE WORKSPACE</p>
+                <h1>Dashboard</h1>
+            </div>
+
+            <span class="role-badge">EMPLOYEE</span>
+        </div>
+
+        <!-- Welcome -->
+        <section class="welcome-card">
+            <h2>
+                Welcome back,
+                <span th:text="${employee.name}">Employee</span>!
+            </h2>
+            <p>
+                Here's an overview of your employee profile
+                and assigned equipment.
+            </p>
+        </section>
+
+        <!-- Summary -->
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <p>Currently Assigned Assets</p>
+                <h2 th:text="${#lists.size(assignments.?[assignmentStatus == 'Assigned'])}">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Employee Code</p>
+                <h2 th:text="${employee.employeeCode}">EMP001</h2>
+            </div>
+
+        </section>
+
+        <!-- Profile -->
+        <section class="section-card" id="profile">
+
+            <h2 class="section-heading">My Profile</h2>
+
+            <div class="profile-grid">
+
+                <div class="profile-item">
+                    <p>Full Name</p>
+                    <strong th:text="${employee.name}">Employee Name</strong>
+                </div>
+
+                <div class="profile-item">
+                    <p>Employee Code</p>
+                    <strong th:text="${employee.employeeCode}">EMP001</strong>
+                </div>
+
+                <div class="profile-item">
+                    <p>Department</p>
+                    <strong th:text="${employee.department}">Department</strong>
+                </div>
+
+                <div class="profile-item">
+                    <p>Designation</p>
+                    <strong th:text="${employee.designation}">Designation</strong>
+                </div>
+
+                <div class="profile-item">
+                    <p>Email Address</p>
+                    <strong th:text="${employee.email}">email@example.com</strong>
+                </div>
+
+                <div class="profile-item">
+                    <p>Phone Number</p>
+                    <strong th:text="${employee.phone}">Phone</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Assets -->
+        <section class="section-card" id="assets">
+
+            <h2 class="section-heading">My Assigned Assets</h2>
+
+            <div th:if="${#lists.isEmpty(assignments)}"
+                 class="empty-message">
+                No asset assignment records found.
+            </div>
+
+            <div class="table-wrapper"
+                 th:unless="${#lists.isEmpty(assignments)}">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Asset Code</th>
+                            <th>Asset Name</th>
+                            <th>Category</th>
+                            <th>Assigned Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="assignment : ${assignments}">
+
+                            <td th:text="${assignment.asset.assetCode}"></td>
+
+                            <td th:text="${assignment.asset.assetName}"></td>
+
+                            <td th:text="${assignment.asset.category}"></td>
+
+                            <td th:text="${assignment.assignedDate}"></td>
+
+                            <td>
+                                <span class="status"
+                                      th:classappend="${assignment.assignmentStatus == 'Assigned'} ? ' status-assigned' : ' status-returned'"
+                                      th:text="${assignment.assignmentStatus}">
+                                </span>
+                            </td>
+
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            AssetFlow | IT Asset Lifecycle Management System
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

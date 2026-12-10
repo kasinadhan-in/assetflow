@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Maintenance Management | AssetFlow</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">Asset<span>Flow</span></div>
+        <div class="sidebar-subtitle">IT ASSET MANAGEMENT</div>
+        <div class="nav-heading">Workspace</div>
+        <a th:href="@{/}">▦ Dashboard</a>
+        <div class="nav-heading">Management</div>
+        <a th:href="@{/employees}">♙ Employees</a>
+        <a th:href="@{/assets}">▣ Assets</a>
+        <a th:href="@{/assignments}">⇄ Assignments</a>
+        <a th:href="@{/maintenance}" class="active">⚒ Maintenance</a>
+        <div class="mt-5 pt-4 border-top border-secondary"><small class="text-secondary">AssetFlow v1.0</small></div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2>Maintenance Management</h2>
+                <p class="text-muted">Track asset repairs and service history.</p>
+            </div>
+
+            <a th:href="@{/maintenance/new}" class="btn btn-primary">
+                + Add Maintenance
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Asset Code</th>
+                        <th>Asset Name</th>
+                        <th>Issue Description</th>
+                        <th>Maintenance Date</th>
+                        <th>Completion Date</th>
+                        <th>Cost</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="record : ${maintenanceRecords}">
+                        <td th:text="${record.id}"></td>
+                        <td th:text="${record.asset.assetCode}"></td>
+                        <td th:text="${record.asset.assetName}"></td>
+                        <td th:text="${record.issueDescription}"></td>
+                        <td th:text="${record.maintenanceDate}"></td>
+                        <td th:text="${record.completionDate != null ? record.completionDate : '-'}"></td>
+                        <td th:text="${record.maintenanceCost != null ? '₹ ' + record.maintenanceCost : '-'}"></td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark"
+                                  th:text="${record.maintenanceStatus}">
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="d-flex flex-column gap-1">
+
+                                <a th:if="${record.maintenanceStatus != 'In Progress' and record.maintenanceStatus != 'Completed'}"
+                                   th:href="@{/maintenance/update-status(id=${record.id},status='In Progress')}"
+                                   class="btn btn-sm btn-outline-warning">
+                                    Start
+                                </a>
+
+                                <a th:if="${record.maintenanceStatus != 'Completed'}"
+                                   th:href="@{/maintenance/update-status(id=${record.id},status='Completed')}"
+                                   class="btn btn-sm btn-outline-success">
+                                    Complete
+                                </a>
+
+                                <a th:href="@{/maintenance/delete/{id}(id=${record.id})}"
+                                   class="btn btn-sm btn-outline-danger"
+                                   onclick="return confirm('Delete this maintenance record?')">
+                                    Delete
+                                </a>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(maintenanceRecords)}">
+                        <td colspan="9" class="text-center py-4">
+                            No maintenance records found.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

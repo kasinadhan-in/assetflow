@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AssetFlow | Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            Asset<span>Flow</span>
+        </div>
+
+        <div class="sidebar-subtitle">
+            IT ASSET MANAGEMENT
+        </div>
+
+        <div class="nav-heading">Workspace</div>
+
+        <a th:href="@{/}" class="active">
+            <span>▦</span> Dashboard
+        </a>
+
+        <div class="nav-heading">Management</div>
+
+        <a th:href="@{/employees}">
+            <span>♙</span> Employees
+        </a>
+
+        <a th:href="@{/assets}">
+            <span>▣</span> Assets
+        </a>
+
+        <a th:href="@{/assignments}">
+            <span>⇄</span> Assignments
+        </a>
+
+        <a th:href="@{/maintenance}">
+            <span>⚒</span> Maintenance
+        </a>
+
+
+
+        <!-- Logout -->
+        <div class="mt-5 pt-4 border-top border-secondary">
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit"
+                        class="w-100 text-start"
+                        style="background: transparent;
+                               border: none;
+                               color: #ffffff;
+                               padding: 10px 15px;
+                               border-radius: 8px;
+                               font-size: 15px;
+                               cursor: pointer;">
+
+                    <span style="margin-right: 10px;">↪</span>
+                    Logout
+
+                </button>
+            </form>
+
+            <small class="text-secondary d-block mt-3">
+                AssetFlow v1.0
+            </small>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <div class="topbar">
+
+            <div>
+                <h1 class="page-title">Dashboard</h1>
+
+                <p class="page-subtitle">
+                    Overview of your organization's IT assets
+                </p>
+            </div>
+
+            <div>
+                <span class="badge text-bg-primary p-2">
+                    Admin Panel
+                </span>
+            </div>
+
+        </div>
+
+
+        <!-- Statistics -->
+        <h5 class="section-title">Overview</h5>
+
+        <div class="row g-4">
+
+            <div class="col-xl-4 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-label">Total Employees</div>
+                    <h2 class="stat-value"
+                        th:text="${totalEmployees}">0</h2>
+                    <small class="text-muted">
+                        Registered employees
+                    </small>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-label">Total Assets</div>
+                    <h2 class="stat-value"
+                        th:text="${totalAssets}">0</h2>
+                    <small class="text-muted">
+                        Assets in inventory
+                    </small>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-label">Available Assets</div>
+                    <h2 class="stat-value text-success"
+                        th:text="${availableAssets}">0</h2>
+                    <small class="text-muted">
+                        Ready for assignment
+                    </small>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-label">Assigned Assets</div>
+                    <h2 class="stat-value text-primary"
+                        th:text="${assignedAssets}">0</h2>
+                    <small class="text-muted">
+                        Currently in use
+                    </small>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-label">Under Maintenance</div>
+                    <h2 class="stat-value text-warning"
+                        th:text="${maintenanceAssets}">0</h2>
+                    <small class="text-muted">
+                        Require maintenance
+                    </small>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-label">Active Assignments</div>
+                    <h2 class="stat-value"
+                        th:text="${activeAssignments}">0</h2>
+                    <small class="text-muted">
+                        Assets currently assigned
+                    </small>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Quick Actions -->
+        <div class="content-card">
+
+            <h5 class="section-title">Quick Access</h5>
+
+            <p class="text-muted">
+                Navigate to the different modules of AssetFlow.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3">
+
+                <a th:href="@{/employees}"
+                   class="btn btn-primary">
+                    Manage Employees
+                </a>
+
+                <a th:href="@{/assets}"
+                   class="btn btn-outline-primary">
+                    Manage Assets
+                </a>
+
+                <a th:href="@{/assignments}"
+                   class="btn btn-outline-dark">
+                    View Assignments
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Footer -->
+        <footer class="text-center text-muted mt-5">
+            <small>
+                © 2026 AssetFlow. IT Asset Lifecycle Management.
+            </small>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

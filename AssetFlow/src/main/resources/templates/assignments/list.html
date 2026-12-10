@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AssetFlow | Assignments</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">Asset<span>Flow</span></div>
+        <div class="sidebar-subtitle">IT ASSET MANAGEMENT</div>
+
+        <div class="nav-heading">Workspace</div>
+        <a th:href="@{/}">▦ Dashboard</a>
+
+        <div class="nav-heading">Management</div>
+        <a th:href="@{/employees}">♙ Employees</a>
+        <a th:href="@{/assets}">▣ Assets</a>
+        <a th:href="@{/assignments}" class="active">⇄ Assignments</a>
+        <a th:href="@{/maintenance}">⚒ Maintenance</a>
+
+        <div class="mt-5 pt-4 border-top border-secondary">
+            <small class="text-secondary">AssetFlow v1.0</small>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <div>
+                <h1 class="page-title">Asset Assignments</h1>
+
+                <p class="page-subtitle">
+                    Track asset allocation and return history
+                </p>
+            </div>
+
+            <a th:href="@{/assignments/new}"
+               class="btn btn-primary">
+                + Assign New Asset
+            </a>
+
+        </div>
+
+        <!-- Messages -->
+        <div th:if="${successMessage}"
+             class="alert alert-success"
+             th:text="${successMessage}">
+        </div>
+
+        <div th:if="${errorMessage}"
+             class="alert alert-danger"
+             th:text="${errorMessage}">
+        </div>
+
+        <!-- Assignment Table -->
+        <div class="content-card">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                <h5 class="section-title mb-0">Assignment History</h5>
+
+                <span class="badge text-bg-primary"
+                      th:text="${#lists.size(assignments)} + ' Records'">
+                </span>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Asset Code</th>
+                            <th>Asset Name</th>
+                            <th>Employee Code</th>
+                            <th>Employee Name</th>
+                            <th>Assigned Date</th>
+                            <th>Return Date</th>
+                            <th>Return Condition</th>
+                            <th>Accessories Received</th>
+                            <th>Return Remarks</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="assignment : ${assignments}">
+
+                            <td th:text="${assignment.id}"></td>
+
+                            <td class="fw-semibold"
+                                th:text="${assignment.asset.assetCode}">
+                            </td>
+
+                            <td th:text="${assignment.asset.assetName}"></td>
+
+                            <td th:text="${assignment.employee.employeeCode}"></td>
+
+                            <td th:text="${assignment.employee.name}"></td>
+
+                            <td th:text="${assignment.assignedDate}"></td>
+
+                            <td th:text="${assignment.returnDate != null ? assignment.returnDate : '-'}"></td>
+
+                            <td th:text="${assignment.returnCondition != null ? assignment.returnCondition : '-'}"></td>
+
+                            <td th:text="${assignment.accessoriesReceived != null and !#strings.isEmpty(assignment.accessoriesReceived) ? assignment.accessoriesReceived : '-'}"></td>
+
+                            <td th:text="${assignment.returnRemarks != null and !#strings.isEmpty(assignment.returnRemarks) ? assignment.returnRemarks : '-'}"></td>
+
+                            <td>
+                                <span class="badge"
+                                      th:classappend="${assignment.assignmentStatus == 'Assigned' ? ' text-bg-primary' : ' text-bg-success'}"
+                                      th:text="${assignment.assignmentStatus}">
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <a th:if="${assignment.assignmentStatus == 'Assigned'}"
+                                   th:href="@{/assignments/return/{id}(id=${assignment.id})}"
+                                   class="btn btn-sm btn-outline-success">
+                                    Return Asset
+                                </a>
+
+                                <span th:if="${assignment.assignmentStatus == 'Returned'}"
+                                      class="text-success fw-semibold">
+                                    Completed
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div th:if="${#lists.isEmpty(assignments)}"
+                 class="text-center text-muted py-4">
+                No assignment records found.
+            </div>
+
+        </div>
+
+        <footer class="text-center text-muted mt-5">
+            <small>© 2026 AssetFlow. IT Asset Lifecycle Management.</small>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

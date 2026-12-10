@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Management | AssetFlow</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">Asset<span>Flow</span></div>
+        <div class="sidebar-subtitle">IT ASSET MANAGEMENT</div>
+
+        <div class="nav-heading">MAIN MENU</div>
+        <a th:href="@{/}">Dashboard</a>
+        <a th:href="@{/employees}">Employees</a>
+        <a th:href="@{/assets}" class="active">Assets</a>
+        <a th:href="@{/assignments}">Assignments</a>
+        <a th:href="@{/maintenance}">⚒ Maintenance</a>
+
+        <div class="nav-heading">SYSTEM</div>
+        <a href="#">Settings</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h1 class="page-title">Asset Management</h1>
+                <p class="page-subtitle">
+                    Manage, search and track your organization's assets.
+                </p>
+            </div>
+
+            <a th:href="@{/assets/new}" class="btn btn-primary">
+                + Add New Asset
+            </a>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="content-card">
+
+            <h5 class="section-title">Search & Filter Assets</h5>
+
+            <form th:action="@{/assets}" method="get">
+
+                <div class="row g-3 align-items-end">
+
+                    <!-- Keyword Search -->
+                    <div class="col-lg-5 col-md-12">
+                        <label class="form-label">Search Asset</label>
+                        <input type="text"
+                               name="keyword"
+                               class="form-control"
+                               placeholder="Asset code, name or category..."
+                               th:value="${keyword}">
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="col-lg-3 col-md-6">
+                        <label class="form-label">Category</label>
+
+                        <select name="category" class="form-select">
+                            <option value="">All Categories</option>
+
+                            <option value="Laptop"
+                                    th:selected="${selectedCategory == 'Laptop'}">
+                                Laptop
+                            </option>
+
+                            <option value="Desktop"
+                                    th:selected="${selectedCategory == 'Desktop'}">
+                                Desktop
+                            </option>
+
+                            <option value="Monitor"
+                                    th:selected="${selectedCategory == 'Monitor'}">
+                                Monitor
+                            </option>
+
+                            <option value="Printer"
+                                    th:selected="${selectedCategory == 'Printer'}">
+                                Printer
+                            </option>
+
+                            <option value="Accessories"
+                                    th:selected="${selectedCategory == 'Accessories'}">
+                                Accessories
+                            </option>
+
+                            <option value="Other"
+                                    th:selected="${selectedCategory == 'Other'}">
+                                Other
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Status Filter -->
+                    <div class="col-lg-2 col-md-6">
+                        <label class="form-label">Status</label>
+
+                        <select name="status" class="form-select">
+                            <option value="">All Statuses</option>
+
+                            <option value="Available"
+                                    th:selected="${selectedStatus == 'Available'}">
+                                Available
+                            </option>
+
+                            <option value="Assigned"
+                                    th:selected="${selectedStatus == 'Assigned'}">
+                                Assigned
+                            </option>
+
+                            <option value="Under Maintenance"
+                                    th:selected="${selectedStatus == 'Under Maintenance'}">
+                                Under Maintenance
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="col-lg-2 col-md-12 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary w-100">
+                            Search
+                        </button>
+
+                        <a th:href="@{/assets}"
+                           class="btn btn-outline-secondary w-100">
+                            Clear
+                        </a>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+
+        <!-- Asset Table -->
+        <div class="content-card">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="section-title mb-0">Asset Records</h5>
+
+                <span class="text-muted small">
+                    Total results:
+                    <strong th:text="${#lists.size(assets)}">0</strong>
+                </span>
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover">
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Asset Code</th>
+                        <th>Asset Name</th>
+                        <th>Category</th>
+                        <th>Brand</th>
+                        <th>Model</th>
+                        <th>Serial Number</th>
+                        <th>Purchase Date</th>
+                        <th>Purchase Cost</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="asset : ${assets}">
+
+                        <td th:text="${asset.id}"></td>
+                        <td class="fw-semibold" th:text="${asset.assetCode}"></td>
+                        <td th:text="${asset.assetName}"></td>
+                        <td th:text="${asset.category}"></td>
+                        <td th:text="${asset.brand}"></td>
+                        <td th:text="${asset.model}"></td>
+                        <td th:text="${asset.serialNumber}"></td>
+                        <td th:text="${asset.purchaseDate}"></td>
+
+                        <td>
+                            ₹<span th:text="${asset.purchaseCost}"></span>
+                        </td>
+
+                        <td>
+                            <span class="badge text-bg-success"
+                                  th:if="${asset.status == 'Available'}"
+                                  th:text="${asset.status}">
+                            </span>
+
+                            <span class="badge text-bg-primary"
+                                  th:if="${asset.status == 'Assigned'}"
+                                  th:text="${asset.status}">
+                            </span>
+
+                            <span class="badge text-bg-warning"
+                                  th:if="${asset.status == 'Under Maintenance'}"
+                                  th:text="${asset.status}">
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="d-flex gap-2">
+
+                                <a th:href="@{/assets/edit/{id}(id=${asset.id})}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Edit
+                                </a>
+
+                                <a th:href="@{/assets/delete/{id}(id=${asset.id})}"
+                                   class="btn btn-sm btn-outline-danger"
+                                   onclick="return confirm('Are you sure you want to delete this asset?')">
+                                    Delete
+                                </a>
+								
+								<a th:href="@{/assets/details/{id}(id=${asset.id})}"
+								   class="btn btn-sm btn-outline-info">
+								    View Details
+								</a>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(assets)}">
+                        <td colspan="11" class="text-center py-4 text-muted">
+                            No assets found matching your search.
+                        </td>
+                    </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

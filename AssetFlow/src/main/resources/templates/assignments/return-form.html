@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Return Asset | AssetFlow</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .return-container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+        }
+
+        .return-container h2 {
+            color: #183331;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #778581;
+            margin-bottom: 25px;
+        }
+
+        .asset-info {
+            background: #F3F6F3;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .asset-info p {
+            margin: 8px 0;
+            color: #243331;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #243331;
+        }
+
+        .form-group select,
+        .form-group textarea,
+        .form-group input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #E1E9E5;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn-submit {
+            background: #167C78;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-cancel {
+            background: #E1E9E5;
+            color: #243331;
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="return-container">
+
+    <h2>Return Asset</h2>
+    <p class="subtitle">
+        Record the condition and accessories received during asset return.
+    </p>
+
+    <div class="asset-info">
+        <h3>Assignment Details</h3>
+
+        <p>
+            <strong>Asset Code:</strong>
+            <span th:text="${assignment.asset.assetCode}"></span>
+        </p>
+
+        <p>
+            <strong>Asset Name:</strong>
+            <span th:text="${assignment.asset.assetName}"></span>
+        </p>
+
+        <p>
+            <strong>Employee:</strong>
+            <span th:text="${assignment.employee.name}"></span>
+        </p>
+
+        <p>
+            <strong>Assigned Date:</strong>
+            <span th:text="${assignment.assignedDate}"></span>
+        </p>
+    </div>
+
+    <form th:action="@{/assignments/return/{id}(id=${assignment.id})}"
+          method="post">
+
+        <div class="form-group">
+            <label for="returnCondition">Return Condition *</label>
+
+            <select id="returnCondition"
+                    name="returnCondition"
+                    required>
+
+                <option value="">Select condition</option>
+                <option value="Good">Good</option>
+                <option value="Damaged">Damaged</option>
+                <option value="Needs Repair">Needs Repair</option>
+
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="accessoriesReceived">
+                Accessories Received
+            </label>
+
+            <input type="text"
+                   id="accessoriesReceived"
+                   name="accessoriesReceived"
+                   placeholder="e.g. Charger, Laptop Bag, Mouse">
+        </div>
+
+        <div class="form-group">
+            <label for="returnRemarks">Return Remarks</label>
+
+            <textarea id="returnRemarks"
+                      name="returnRemarks"
+                      placeholder="Enter any observations or additional remarks"></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-submit">
+                Confirm Return
+            </button>
+
+            <a th:href="@{/assignments}" class="btn-cancel">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
